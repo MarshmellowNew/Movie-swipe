@@ -1,0 +1,9 @@
+.card.enter{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.94) translateY(14px);opacity:.45}to{transform:none;opacity:1}}
+.screen-in{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.skeleton{border-radius:34px;position:absolute;inset:0;background:linear-gradient(110deg,#0e0e10 30%,#1c1c20 50%,#0e0e10 70%);background-size:220% 100%;animation:shine 1.3s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.bar{height:4px;border-radius:4px;background:var(--glass);margin-bottom:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .35s}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

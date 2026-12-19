@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#242428"/><stop offset="1" stop-color="#050506"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy="0" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9d9e0"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#bg)"/>
+<rect width="512" height="512" rx="116" fill="url(#glow)"/>
+<rect x="142" y="104" width="212" height="296" rx="48" transform="rotate(-14 248 400)" fill="url(#glass)" opacity=".55" stroke="url(#edge)" stroke-width="3"/>
+<rect x="156" y="108" width="212" height="296" rx="48" transform="rotate(8 262 256)" fill="url(#glass)" stroke="url(#edge)" stroke-width="4"/>
+<path d="M234 204c0-13 14-21 25-14l72 45c11 7 11 23 0 30l-72 45c-11 7-25-1-25-14z" transform="rotate(8 262 256) translate(-6 6)" fill="url(#white)"/>
+</svg>
