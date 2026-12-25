@@ -1,0 +1,82 @@
+.card.enter{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.94) translateY(14px);opacity:.45}to{transform:none;opacity:1}}
+.screen-in{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.skeleton{border-radius:34px;position:absolute;inset:0;background:linear-gradient(110deg,#0e0e10 30%,#1c1c20 50%,#0e0e10 70%);background-size:220% 100%;animation:shine 1.3s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.bar{height:4px;border-radius:4px;background:var(--glass);margin-bottom:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .35s}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---- больше движения ---- */
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{width:0}to{width:var(--w)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(24px,-16px) scale(1.2)}100%{transform:translate(0,0) scale(1)}}
+@keyframes bump{40%{transform:scale(1.35)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,69,58,.7)}100%{box-shadow:0 0 0 10px rgba(255,69,58,0)}}
+/* списки и карусели появляются волной */
+.item,.ncard,.stats div,.sec,.panel{animation:rise .45s cubic-bezier(.2,.8,.25,1) backwards}
+.item:nth-child(2),.ncard:nth-child(2),.stats div:nth-child(2){animation-delay:.05s}
+.item:nth-child(3),.ncard:nth-child(3),.stats div:nth-child(3){animation-delay:.1s}
+.item:nth-child(4),.ncard:nth-child(4),.stats div:nth-child(4){animation-delay:.15s}
+.item:nth-child(5),.ncard:nth-child(5){animation-delay:.2s}
+.item:nth-child(6),.ncard:nth-child(6){animation-delay:.25s}
+.item:nth-child(n+7),.ncard:nth-child(n+7){animation-delay:.3s}
+/* нажатия отзываются */
+button{transition:transform .15s ease,background-color .2s,opacity .2s}
+button:active:not(:disabled){transform:scale(.94)}
+.round:active{transform:scale(.88)}
+.tabs button[aria-current=page] svg.ic{animation:bump .45s ease}
+.tabs button.has-new::after{animation:ping 1.8s infinite}
+.chips button[aria-pressed=true]{animation:bump .3s ease}
+.item button[aria-pressed=true] svg.ic{animation:bump .4s ease}
+/* панели и уведомления */
+.sheet{animation:fadeIn .25s ease}
+.sheet>div{animation:slideUp .4s cubic-bezier(.2,.9,.25,1)}
+.toast{transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+.ncard,.item[data-open]{transition:transform .2s ease}
+.ncard:active,.item[data-open]:active{transform:scale(.96)}
+.rate-big b{animation:bump .3s ease}
+.sc.on{animation:bump .35s ease}
+.stamp{transition:opacity .12s,transform .12s}
+
+/* ---- итоги года ---- */
+.recap h3{margin-top:26px}
+.rhero{position:relative;overflow:hidden;border-radius:34px;padding:26px 22px 24px;text-align:center;background:linear-gradient(135deg,#7b2cff,#ff2d87 55%,#ff9f0a);isolation:isolate;animation:rise .6s cubic-bezier(.2,.8,.25,1) both}
+.rhero i{position:absolute;z-index:-1;width:200px;height:200px;border-radius:50%;filter:blur(40px);opacity:.55;animation:drift 7s ease-in-out infinite}
+.rhero i:nth-child(1){background:#00d4ff;left:-60px;top:-50px}
+.rhero i:nth-child(2){background:#ffd60a;right:-70px;top:30px;animation-delay:-2.5s}
+.rhero i:nth-child(3){background:#30d158;left:30%;bottom:-110px;animation-delay:-5s}
+.rhero small{display:block;font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.rhero h1{margin:4px 0 0;font-size:76px;line-height:1;font-weight:800;letter-spacing:-.03em;text-shadow:0 4px 30px rgba(0,0,0,.3)}
+.rhero .big{margin-top:14px;display:flex;flex-direction:column;align-items:center}
+.rhero .big b{font-size:58px;line-height:1;font-weight:800}
+.rhero .big span{font-size:16px;opacity:.92;margin-top:2px}
+.rstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.rs{border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(145deg,hsl(var(--h) 70% 38%),hsl(calc(var(--h) + 30) 75% 24%));animation:rise .55s cubic-bezier(.2,.8,.25,1) both}
+.rs:nth-child(2){animation-delay:.07s}.rs:nth-child(3){animation-delay:.14s}.rs:nth-child(4){animation-delay:.21s}
+.rs b{font-size:34px;font-weight:800;line-height:1.1}
+.rs span{font-size:13px;opacity:.85}
+.rgen .tbar u{width:var(--w);background:linear-gradient(90deg,hsl(var(--h) 85% 58%),hsl(calc(var(--h) + 40) 90% 66%));animation:grow .9s cubic-bezier(.2,.8,.25,1) both}
+.rgen .tbar em{font-style:normal;font-size:13px;color:var(--muted);width:22px;text-align:right}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end}
+.pod{position:relative;cursor:pointer;display:flex;flex-direction:column;gap:6px;animation:rise .6s cubic-bezier(.2,.8,.25,1) both}
+.pod.p1{order:2}.pod.p2{order:1}.pod.p3{order:3}
+.pod .pp{aspect-ratio:2/3;border-radius:22px;background-size:cover;background-position:center;border:2px solid var(--b,#fff3);box-shadow:0 10px 30px var(--g,transparent)}
+.pod.p1{--b:#ffd60a;--g:rgba(255,214,10,.35)}.pod.p2{--b:#d1d1d6;--g:rgba(209,209,214,.2)}.pod.p3{--b:#ff9f0a;--g:rgba(255,159,10,.25)}
+.pod .medal{position:absolute;top:6px;left:8px;font-size:24px;filter:drop-shadow(0 2px 4px #0008)}
+.pod .score-chip{position:absolute;top:6px;right:6px;width:30px;height:30px;font-size:14px}
+.pod b{font-size:12px;line-height:1.2;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hist{display:flex;gap:6px;align-items:flex-end;height:120px;padding-top:6px}
+.hist div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.hist u{display:block;width:100%;height:calc(var(--v) * 100% - 22px);min-height:4px;border-radius:8px 8px 4px 4px;background:var(--c);transform-origin:bottom;animation:growY .8s cubic-bezier(.2,.8,.25,1) both}
+.hist span{font-size:11px;color:var(--muted);height:16px}
+.hist.months{height:96px}
+.chips button:disabled{opacity:1}
+
+/* длинные списки не рисуются, пока не нужны */
+.item{content-visibility:auto;contain-intrinsic-size:auto 76px}
+.hcell,.ncard{contain:layout paint}

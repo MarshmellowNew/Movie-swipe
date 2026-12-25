@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MovieSwipe">
+<title>MovieSwipe</title>
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="modulepreload" href="scripts/main.js">
+<link rel="modulepreload" href="scripts/app.js">
+<link rel="modulepreload" href="scripts/api/genres.js">
+<link rel="modulepreload" href="scripts/api/normalize.js">
+<link rel="modulepreload" href="scripts/api/catalog.js">
+<link rel="modulepreload" href="scripts/api/countries.js">
+<link rel="modulepreload" href="scripts/api/tmdb-client.js">
+<link rel="modulepreload" href="scripts/api/demo-data.js">
+<link rel="modulepreload" href="scripts/ui/extras.js">
+<link rel="modulepreload" href="scripts/ui/back.js">
+<link rel="modulepreload" href="scripts/ui/duo.js">
+<link rel="modulepreload" href="scripts/ui/card-renderer.js">
+<link rel="modulepreload" href="scripts/ui/screen-manager.js">
+<link rel="modulepreload" href="scripts/ui/lazy.js">
+<link rel="modulepreload" href="scripts/swipe/swipe-engine.js">
+<link rel="modulepreload" href="scripts/recommendation/engine.js">
+<link rel="modulepreload" href="scripts/recommendation/feed.js">
+<link rel="modulepreload" href="scripts/storage/local-storage.js">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="preconnect" href="https://api.themoviedb.org" crossorigin>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/card.css">
+<link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5.500M6 11.500l6-6 6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.500 14.500A8 8 0 019.500 4.500a8 8 0 1010 10z"/></symbol>
+  <symbol id="i-duo" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.200"/><path d="M3.500 19c.600-3 2.800-4.500 5.500-4.500s4.900 1.500 5.500 4.500M15.500 6.200a3 3 0 010 5.600M17 14.800c2 .600 3.200 2 3.500 4.200"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.500L12 3.500l4 4M7 11H6a1.500 1.500 0 00-1.500 1.500v6A1.500 1.500 0 006 20h12a1.500 1.500 0 001.500-1.500v-6A1.500 1.500 0 0018 11h-1"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13.500M6 12.500l6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5.500M11.500 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h13.500M12.500 6l6 6-6 6"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="4" y="4.500" width="16" height="15" rx="3.500"/><path d="M8.500 4.500v15M15.500 4.500v15M4 9.500h4.500M4 14.500h4.500M15.500 9.500H20M15.500 14.500H20"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3.500" y="7" width="17" height="12" rx="3"/><path d="M9 3.500l3 3.500 3-3.500"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 1112 0v5.500l1.500 1.500h-15z"/><path d="M10 20.500a2 2 0 004 0"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 11-2.300-5.400"/><path d="M19.500 4.500v4h-4"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.500 5.500a2 2 0 012-2h7a2 2 0 012 2v15L12 16.500l-5.500 4z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.600-8-10.400A4.400 4.400 0 0112 7a4.400 4.400 0 018 2.600C20 15.400 12 20 12 20z"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="7" y="4" width="11" height="16" rx="3"/><path d="M4 7.500v9M21 7.500v9"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.500 5.500L4 10l4.500 4.500M4.500 10H14a5.500 5.500 0 010 11h-2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.800v12.400a1 1 0 001.500.860l10-6.200a1 1 0 000-1.720l-10-6.200A1 1 0 008 5.800z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.800l2.500 5.200 5.700.800-4.100 4 1 5.600L12 16.700l-5.100 2.700 1-5.600-4.100-4 5.700-.800z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 12.500h9l1-12.500"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M5 9.500h3l4-3.500v12l-4-3.500H5z"/><path d="M15.500 9a4 4 0 010 6M17.800 6.500a7.500 7.500 0 010 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M5 9.500h3l4-3.500v12l-4-3.500H5z"/><path d="M16 9.500l5 5M21 9.500l-5 5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.500l1.900 5.100 5.100 1.900-5.100 1.900L11 17.500l-1.900-5.100L4 10.500l5.100-1.900z"/><path d="M18.500 15.500l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+</svg>
+<div class="ambient" aria-hidden="true"><i></i><i></i></div>
+<main id="app"></main>
+<nav id="tabs" class="tabs glass" hidden></nav>
+<div id="toast" class="toast glass" role="status"></div>
+<script type="module" src="scripts/main.js"></script>
+</body>
+</html>
